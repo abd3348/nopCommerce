@@ -1,0 +1,11 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="440" height="110" viewBox="0 0 440 110">
+<g transform="translate(6,14)">
+<rect x="0" y="0" width="92" height="82" rx="16" fill="#0b1628"/>
+<path d="M14 52 L22 34 Q25 28 32 28 L60 28 Q66 28 70 33 L78 44 L82 46 Q86 48 86 53 L86 58 Q86 62 82 62 L10 62 Q6 62 6 58 L6 56 Q6 52 14 52 Z" fill="#c8102e"/>
+<path d="M27 44 L33 33 L46 33 L46 44 Z M50 33 L60 33 Q63 33 65 36 L71 44 L50 44 Z" fill="#dfe6f2"/>
+<circle cx="25" cy="62" r="9" fill="#0b1628" stroke="#f2b705" stroke-width="4"/>
+<circle cx="68" cy="62" r="9" fill="#0b1628" stroke="#f2b705" stroke-width="4"/>
+</g>
+<text x="112" y="62" font-family="Segoe UI, Arial, sans-serif" font-size="50" font-weight="800" fill="#0b1628">Auto<tspan fill="#c8102e">Mate</tspan></text>
+<text x="114" y="94" font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="22" font-weight="600" fill="#4a5568">Ù…Ø¹Ø±Ø¶ Ø£ÙˆØªÙˆÙ…ÙŠØª Ù„Ù„Ø³ÙŠØ§Ø±Ø§Øª</text>
+</svg>

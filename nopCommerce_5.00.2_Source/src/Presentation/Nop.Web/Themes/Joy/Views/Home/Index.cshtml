@@ -1,0 +1,71 @@
+@using Nop.Core
+@using Nop.Services.Localization
+@using Nop.Services.Themes
+@inject ILocalizationService localizationService
+@inject IStoreContext storeContext
+@inject IWorkContext workContext
+@inject IThemeContext themeContext
+
+@{
+    Layout = "_ColumnsOne";
+    var store = await storeContext.GetCurrentStoreAsync();
+    var rtl = await Html.ShouldUseRtlThemeAsync();
+    var theme = await themeContext.GetWorkingThemeNameAsync();
+    var heroImage = Url.Content($"~/Themes/{theme}/Content/images/cars/hero.jpg");
+    var title = await localizationService.GetLocalizedAsync(store, s => s.HomepageTitle);
+    var description = await localizationService.GetLocalizedAsync(store, s => s.HomepageDescription);
+    if (!string.IsNullOrEmpty(title))
+        NopHtml.AddTitleParts(title);
+    if (!string.IsNullOrEmpty(description))
+        NopHtml.AddMetaDescriptionParts(description);
+    NopHtml.AppendPageCssClassParts("html-home-page");
+}
+<div class="page home-page">
+    <div class="page-body">
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HomepageTop })
+        <section class="showroom-hero" aria-labelledby="showroom-title">
+            <div class="showroom-hero__body">
+                <h1 id="showroom-title">@(rtl ? "سيارتك الجاية بتبدأ من هون" : "Find your next car")</h1>
+                <p>@(rtl ? "تصفّح 60 سيارة، قارن المواصفات، وجرّب حجز السيارة اللي بتناسبك." :
+                    "Explore 60 vehicles, compare specifications, and try a demo reservation.")</p>
+                <div class="showroom-hero__actions">
+                    <a class="showroom-action showroom-action--primary" href="#showroom-categories">@(rtl ? "تصفّح السيارات" : "Browse cars")</a>
+                    <button class="showroom-action showroom-action--secondary" type="button" onclick="window.openCarAdvisor()">
+                        @(rtl ? "اسأل دليل أوتوميت" : "Ask AutoMate Guide")
+                    </button>
+                </div>
+            </div>
+            <figure class="showroom-hero__figure">
+                <img src="@heroImage" width="960" height="586" fetchpriority="high"
+                     alt="@(rtl ? "هيونداي سانتا في باللون الرمادي" : "Grey Hyundai Santa Fe")" />
+                <figcaption>
+                    <span>Hyundai Santa Fe</span>
+                    <a href="https://commons.wikimedia.org/wiki/File:2024_Hyundai_Santa_Fe_Luxury_AWD_in_Hampton_Grey,_front_left,_2024-06-30.jpg"
+                       title="Elise240SX, CC BY-SA 4.0">@(rtl ? "مصدر الصورة" : "Photo credit")</a>
+                </figcaption>
+            </figure>
+        </section>
+        <aside class="showroom-offer" aria-label="@(rtl ? "خصم على عربون الحجز" : "Reservation deposit offer")">
+            <div>
+                <strong>@(rtl ? "خصم 10% على عربون الحجز التجريبي" : "10% off the demo reservation deposit")</strong>
+                <p>@(rtl ? "أدخل الكود في السلة قبل إتمام الحجز." : "Enter the code in your cart before checkout.")</p>
+            </div>
+            <code dir="ltr">RESERVE10</code>
+        </aside>
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HomepageBeforeCategories })
+        <section class="joy-collections" id="showroom-categories" aria-labelledby="showroom-categories-title">
+            <h2 class="joy-section-title" id="showroom-categories-title">@(rtl ? "تصفّح حسب نوع السيارة" : "Shop by vehicle type")</h2>
+            @await Component.InvokeAsync(typeof(HomepageCategoriesViewComponent))
+        </section>
+        @await Component.InvokeAsync(typeof(FilterLevelValueSearchViewComponent))
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HomepageBeforeProducts })
+        @await Component.InvokeAsync(typeof(HomepageProductsViewComponent))
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HomepageBeforeBestSellers })
+        @await Component.InvokeAsync(typeof(HomepageBestSellersViewComponent))
+        <section class="joy-brands">
+            <h2 class="title">@(rtl ? "ماركات السيارات" : "Browse brands")</h2>
+            @await Component.InvokeAsync(typeof(ManufacturerNavigationViewComponent), new { currentManufacturerId = 0 })
+        </section>
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HomepageBottom })
+    </div>
+</div>

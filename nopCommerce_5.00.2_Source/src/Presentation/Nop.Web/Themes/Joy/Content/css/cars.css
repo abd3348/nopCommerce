@@ -1,0 +1,65 @@
+/* AutoMate Cars - car dealership skin on top of the Joy theme (loaded after styles.css) */
+:root {
+  --joy-primary: #c8102e;
+  --joy-primary-hover: #a50d26;
+  --joy-on-primary: #ffffff;
+  --joy-primary-soft: #fbe7ea;
+  --joy-primary-deep: #7d0a1d;
+  --joy-accent: #f2b705;
+  --joy-on-accent: #111111;
+  --joy-sky: #eef2f7;
+  --joy-sky-2: #dbe3ee;
+  --joy-peach: #0b1628;
+  --joy-tint-1: #eef2f7; --joy-tint-2: #f3f4f6; --joy-tint-3: #eef2f7;
+  --joy-tint-4: #f3f4f6; --joy-tint-5: #eef2f7; --joy-tint-6: #f3f4f6;
+  --joy-bg: #f7f8fa;
+  --joy-surface-2: #f1f3f6;
+  --joy-surface-3: #e5e8ee;
+  --joy-border: #e1e5ec;
+  --joy-border-strong: #b8c0cc;
+  --joy-text: #0b1628;
+  --joy-text-muted: #4a5568;
+  --joy-link: #c8102e;
+  --joy-price: #c8102e;
+  --joy-focus: #c8102e;
+  --joy-footer-bg: #0b1628;
+  --joy-footer-text: #dfe6f2;
+  --joy-radius-sm: 6px; --joy-radius-md: 10px; --joy-radius-lg: 14px; --joy-radius-xl: 18px;
+  --joy-edge: none;
+  --joy-font: "Segoe UI", Tahoma, system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --joy-font-heading: "Segoe UI", Tahoma, system-ui, -apple-system, Roboto, Arial, sans-serif;
+  /* kids illustrations replaced by car artwork */
+  --joy-art-cloud: none;
+  --joy-art-sun: url(../images/cars/wheel.svg);
+  --joy-art-star: url(../images/cars/badge.svg);
+  --joy-art-robot: url(../images/cars/car.svg);
+  --joy-art-bear: url(../images/cars/car.svg);
+  --joy-art-squiggle: url(../images/cars/road.svg);
+  --joy-art-hero: url(../images/cars/hero.jpg);
+}
+/* dark top bar with light text */
+.joy-topbar, .joy-topbar a, .joy-topbar select, .joy-topbar .joy-icon { color: #ffffff; }
+.joy-topbar select { background-color: transparent; }
+.joy-topbar select option { color: #0b1628; }
+/* logo size */
+.header-logo img { max-height: 64px; width: auto; }
+/* hero: wide car photo instead of the oval kids window */
+.joy-hero { background: linear-gradient(135deg, #0b1628 0%, #1c2c46 100%); color: #ffffff; }
+.joy-hero .topic-block-body > * { color: #d7deea; }
+.joy-hero .topic-block-body strong { color: #ffffff; }
+.joy-hero .topic-block-body > .joy-eyebrow { background: #c8102e; color: #ffffff; }
+.joy-hero::after { display: none; }
+.joy-hero__art { aspect-ratio: 4 / 3; width: min(100%, 520px); }
+.joy-hero__art::before, .joy-hero__art::after { display: none; }
+.joy-hero__window { border-radius: var(--joy-radius-lg); box-shadow: 0 18px 40px rgba(0,0,0,.35); }
+.joy-hero .topic-block-body .joy-button.ai-advisor-open { background: #f2b705; color: #111111; }
+.joy-hero .topic-block-body .joy-button.ai-advisor-open:hover { background: #d9a404; }
+/* footer: dark showroom look */
+.joy-footer-body, .joy-footer-body a, .joy-footer-body .title, .joy-footer-about__name, .footer-lower, .footer-lower a { color: #dfe6f2; }
+.joy-footer-body::after { display: none; }
+.joy-newsletter-card { background: #ffffff; border: 1px solid var(--joy-border); }
+/* AI advisor link in the top bar */
+.ai-advisor-link { display: inline-flex; align-items: center; gap: 6px; padding: 3px 12px; border-radius: 999px;
+  background: #f2b705; color: #111 !important; font-weight: 700; text-decoration: none; }
+.ai-advisor-link:hover { background: #ffd23f; text-decoration: none; }
+.ai-advisor-link::before { content: "🤖"; }

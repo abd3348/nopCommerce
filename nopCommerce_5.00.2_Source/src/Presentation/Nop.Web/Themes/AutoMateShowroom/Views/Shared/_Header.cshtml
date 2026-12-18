@@ -1,0 +1,40 @@
+@{
+    var rtl = await Html.ShouldUseRtlThemeAsync();
+}
+<header class="header">
+    <a class="skip" href="#main">@T("Header.SkipNavigation.Text")</a>
+    @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HeaderBefore })
+    <div class="header-upper">
+        <div class="header-selectors-wrapper">
+            @await Component.InvokeAsync(typeof(TaxTypeSelectorViewComponent))
+            @await Component.InvokeAsync(typeof(CurrencySelectorViewComponent))
+            @await Component.InvokeAsync(typeof(LanguageSelectorViewComponent))
+            @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HeaderSelectors })
+        </div>
+        <div class="header-links-wrapper">
+            @await Component.InvokeAsync(typeof(HeaderLinksViewComponent))
+            @await Component.InvokeAsync(typeof(FlyoutShoppingCartViewComponent))
+        </div>
+    </div>
+    @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HeaderMiddle })
+    <div class="header-lower">
+        <div class="header-logo">
+            <a class="showroom-wordmark" href="@Url.Content("~/")" dir="ltr">AutoMate <span>Cars</span></a>
+        </div>
+        <a class="showroom-header-advisor" href="https://www.jotform.com/agent/01a289744c30700084491abe2af6240e85a1" data-showroom-advisor>@(rtl ? "اسأل" : "Ask") <bdi>AtoCar</bdi></a>
+        <div role="search" class="search-box store-search-box">
+            @await Component.InvokeAsync(typeof(SearchBoxViewComponent))
+        </div>
+    </div>
+    @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HeaderAfter })
+</header>
+<script asp-location="Footer">
+    document.addEventListener('click', function (event) {
+        const link = event.target.closest('[data-showroom-advisor]');
+        if (!link) return;
+        const launcher = document.querySelector('[id^="JotformAgent"] .ai-agent-chat-avatar');
+        if (!launcher) return;
+        event.preventDefault();
+        launcher.click();
+    });
+</script>

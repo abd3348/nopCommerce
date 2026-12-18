@@ -1,0 +1,15 @@
+@using Nop.Core.Domain.Catalog
+@using Nop.Services.Themes
+@inject CatalogSettings catalogSettings
+@inject IThemeContext themeContext
+
+@{
+    Layout = "";
+    var theme = await themeContext.GetWorkingThemeNameAsync();
+    NopHtml.AppendCssFileParts($"~/Themes/{theme}/Content/css/automate-showroom.css");
+    var directionSuffix = (await Html.ShouldUseRtlThemeAsync()) ? ".rtl" : "";
+    NopHtml.AppendCssFileParts($"~/Themes/{theme}/Content/css/styles{directionSuffix}.css");
+    if (catalogSettings.DisplayAllPicturesOnCatalogPages)
+        NopHtml.AppendCssFileParts("~/lib_npm/swiper/swiper-bundle.min.css");
+    NopHtml.AppendCssFileParts("~/lib_npm/jquery-ui-dist/jquery-ui.min.css");
+}
