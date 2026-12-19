@@ -1,4 +1,4 @@
-﻿using System.Globalization;
+using System.Globalization;
 using System.Security.Cryptography;
 using System.Text;
 using Microsoft.AspNetCore.WebUtilities;
@@ -501,7 +501,7 @@ public class PayPalCommerceServiceManager
                     ? CategoryType.DIGITAL_GOODS.ToString().ToUpperInvariant()
                     : CategoryType.PHYSICAL_GOODS.ToString().ToUpperInvariant(),
                 Url = url,
-                ImageUrl = imageUrl,
+                ImageUrl = Uri.TryCreate(imageUrl, UriKind.Absolute, out var imageUri) && imageUri.IsLoopback ? null : imageUrl,
                 UnitAmount = PrepareMoney(unitPriceExclTax, details.CurrencyCode)
             };
         }).Where(item => item is not null).ToListAsync();
